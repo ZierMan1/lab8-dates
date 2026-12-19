@@ -38,6 +38,13 @@ int main()
 		return 1;
 	}
 
+	if (n == 0) {
+		wcout << L"Двоичная:          0" << endl;
+		wcout << L"Восьмеричная:      0" << endl;
+		wcout << L"Шестнадцатеричная: 0" << endl;
+		return 0;
+	}
+
 	wstring binManual = ToSystem(n, 2);
 	wstring octManual = ToSystem(n, 8);
 	wstring hexManual = ToSystem(n, 16);
