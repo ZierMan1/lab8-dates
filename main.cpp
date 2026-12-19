@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <sstream>
 #include <bitset>
 
 using namespace std;
@@ -16,29 +17,63 @@ wstring ToSystem(int n, int base) {
 	return rem;
 }
 
+wstring TrimZeros(const wstring& s) {
+	size_t pos = s.find_first_not_of(L'0');
+	if (pos == wstring::npos) return L"0";
+	return s.substr(pos);
+}
+
 int main()
 {
 	setlocale(LC_ALL, "Russian");
 
 	int n;
 	wcout << L"Введите число в десятичной системе: ";
-	cin >> n;
+	if (!(cin >> n)) {
+		wcout << L"Ошибка ввода: ожидается число." << endl;
+		return 1;
+	}
+	if (n < 0) {
+		wcout << L"Ошибка: ожидается неотрицательное число." << endl;
+		return 1;
+	}
 
-	cout << "===============================";
-	wcout << L"Первый способ";
-	cout << "===============================" << endl;
+	wstring binManual = ToSystem(n, 2);
+	wstring octManual = ToSystem(n, 8);
+	wstring hexManual = ToSystem(n, 16);
 
-	wcout << L"Введите число в десятичной системе: " << ToSystem(n, 2) << endl;
-	wcout << L"Введите число в восьмиричной системе: " << ToSystem(n, 8) << endl;
-	wcout << L"Введите число в шестнадцатиричной системе: " << ToSystem(n, 16) << endl;
+	wstringstream ossBin;
+	ossBin << bitset<16>(n);
+	wstring binStream = TrimZeros(ossBin.str());
 
-	cout << "===============================";
-	wcout << L"Второй способ";
-	cout << "===============================" << endl;
+	wstringstream ossOct;
+	ossOct << oct << n;
+	wstring octStream = ossOct.str();
 
-	wcout << L"Введите число в десятичной системе: " << bitset<16>(n) << endl;
-	wcout << L"Введите число в восьмиричной системе: " << oct << n << endl;
-	wcout << L"Введите число в шестнадцатиричной системе: " << hex << n << endl;
+	wstringstream ossHex;
+	ossHex << hex << uppercase << n;
+	wstring hexStream = ossHex.str();
+
+	wcout << L"===============================" << endl;
+	wcout << L"Первый способ (вручную)" << endl;
+	wcout << L"===============================" << endl;
+	wcout << L"Двоичная:          " << binManual << endl;
+	wcout << L"Восьмеричная:      " << octManual << endl;
+	wcout << L"Шестнадцатеричная: " << hexManual << endl;
+
+	wcout << L"===============================" << endl;
+	wcout << L"Второй способ (потоки)" << endl;
+	wcout << L"===============================" << endl;
+	wcout << L"Двоичная:          " << binStream << endl;
+	wcout << L"Восьмеричная:      " << octStream << endl;
+	wcout << L"Шестнадцатеричная: " << hexStream << endl;
+
+	wcout << L"===============================" << endl;
+	wcout << L"Сравнение результатов" << endl;
+	wcout << L"===============================" << endl;
+	wcout << L"BIN: " << (binManual == binStream ? L"совпадают" : L"НЕ совпадают") << endl;
+	wcout << L"OCT: " << (octManual == octStream ? L"совпадают" : L"НЕ совпадают") << endl;
+	wcout << L"HEX: " << (hexManual == hexStream ? L"совпадают" : L"НЕ совпадают") << endl;
 
 	return 0;
 }
