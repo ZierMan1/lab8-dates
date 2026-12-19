@@ -1,0 +1,9 @@
+obj/
+bin/
+*.o
+*.exe
+.vs/
+x64/
+Debug/
+Release/
+*.user
